@@ -1,2 +1,21 @@
-# 3DPPM-OrcaConnector
-Official 3DPPM Connector for OrcaSlicer – integration of print profiles, experiments and evaluations via the 3DPPM REST API.
+# 3DPPM Orca Connector
+
+Planung einer eigenständigen OrcaSlicer-Erweiterung für die versionierte 3DPPM REST-API.
+
+Der Connector soll Profile, Versuche und Bewertungen im Slicer zugänglich machen. Geschäftslogik und Datenhaltung bleiben in 3DPPM; die portable Desktop-Anwendung bleibt eigenständig nutzbar.
+
+Die versionierte REST-API ist als gemeinsame Produktschnittstelle für den Orca Connector, die Server-Variante und eine spätere Weboberfläche vorgesehen. Der Connector ist der erste Client; ein lesender API-v1-Vertrag bildet den ersten Ausbauschritt.
+
+FastAPI soll HTTP und Validierung übernehmen und vorhandene Anwendungsservices wiederverwenden. Geschäftsregeln bleiben unabhängig von FastAPI und den Clients. Lokaler optionaler API-Betrieb und eigenständiger Serverbetrieb sollen dieselben Router, Verträge und Services nutzen. Die Desktop-Anwendung bleibt ohne laufenden HTTP-Dienst nutzbar.
+
+Die Planung berücksichtigt Konfiguration, Authentifizierung, Berechtigungen und parallele Zugriffe. Eigenständiger Serverbetrieb und Mehrbenutzerfähigkeit müssen vor einer entsprechenden Freigabe gesondert nachgewiesen werden.
+
+**Status:** Recherche und Implementierungsplan. Noch kein ausführbares Plugin, kein getesteter API-Vertrag und kein Deployment.
+
+Die gemeinsame OpenAPI-Spezifikation wird im 3DPPM-Repository gepflegt. Dieses Repository enthält die Connector-Planung und referenziert später einen festgelegten Vertragsstand. Der aktuelle Arbeitsauftrag umfasst die Bestandsprüfung und Vertragserstellung (B01/B02); Implementierung und Serverausbau folgen in B03/B04.
+
+- [Technische Grundlagen und Architektur](docs/technical-foundation.md)
+- [Implementierungsplan und Issue-Entwürfe](docs/implementation-plan.md)
+- [Arbeitsauftrag für das 3DPPM-Repository: Serviceprüfung und OpenAPI-v1-Vertrag](docs/arbeitsauftrag-3dppm-openapi-v1.md)
+
+Das GitHub-Repository enthält eine Apache-2.0-Lizenz. Diese bleibt unverändert; die in den technischen Grundlagen beschriebene Prüfung der Plugin-Verteilung steht weiterhin aus. Die lokale Arbeitskopie war zu Beginn leer. Die Repository-Sichtbarkeit wurde nicht geprüft.
