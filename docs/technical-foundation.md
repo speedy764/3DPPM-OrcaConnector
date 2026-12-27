@@ -6,7 +6,7 @@ Recherche: 25.12.2026. Dokumentationsprüfung, kein Laufzeittest. Wiki-Seiten k�
 
 OrcaSlicer dokumentiert eingebettete Python-Plugins als einzelne `.py`-Dateien oder Wheels. Registrierung erfolgt über `@orca.plugin`, `orca.base` und Capability-Klassen. Für den Prototyp ist keine C++-Änderung vorgesehen. Dokumentationsbeispiele sind ausdrücklich keine verifizierten ausgelieferten Beispielplugins. [Plugin Development](https://github.com/OrcaSlicer/OrcaSlicer/wiki/plugin_development)
 
-Die Releaseübersicht führt 2.5.4 als aktuelle offizielle Version. Diese Version ist unser vorgeschlagenes erstes Testziel, keine bereits bestätigte Kompatibilitätsangabe. Der konkrete Build und seine Python-Version müssen im technischen Spike erfasst werden. [Releases](https://github.com/OrcaSlicer/OrcaSlicer/releases)
+Die lokal installierte und protokollierte Zielversion ist OrcaSlicer 2.5.5, Build `3c88cf76`, mit eingebettetem CPython 3.12.13 x64. Der Quellstand entspricht Upstream-Tag `v2.5.5`. Der Build ist in C01 inventarisiert. Das Plugin-Laden und der Live-Preset-Zugriff werden in C03 praktisch geprüft. [C01-Zielplattform](c01-target-platform.md) · [Upstream-Release 2.5.5](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.5)
 
 | Funktion | Bewertung | Konsequenz |
 | --- | --- | --- |
@@ -14,13 +14,13 @@ Die Releaseübersicht führt 2.5.4 als aktuelle offizielle Version. Diese Versio
 | Profile und Versuche aus 3DPPM | Architektonisch möglich | API-Vertrag und Backend fehlen als Nachweis |
 | Aktuelle Presets lesen | Dokumentiert | Snapshot statt langlebiger Host-Referenzen |
 | Effektive Druckparameter vollständig erfassen | Offen | Objekt-/Platten-Overrides und mehrere Filamente prüfen |
-| Aktives Preset direkt ändern | Nicht als allgemeine Schreib-API belegt | Kein Bestandteil des ersten PoC |
+| Aktives Preset direkt ändern | Preset-Editoren im Quellstand v2.5.5 vorhanden | Separater Folgeversuch nach dem lesenden PoC |
 | Gespeicherte 3MF übertragen | Geplante Folgestufe | Dateiauswahl, Berechtigung und Serverimport nötig |
 | Druckergebnis automatisch bewerten | Offen | Ereignis allein liefert kein Qualitätsurteil |
 
 `orca.pages.PagesPluginCapabilityBase` bietet `get_name()`, `get_ui()`, `on_message(data)` und `post_message(data)`. Die Registerkarte enthält HTML; Nachrichten verbinden Oberfläche und Python-Adapter. [Pages API](https://github.com/OrcaSlicer/OrcaSlicer/wiki/pages)
 
-`orca.host.preset_bundle()` liefert geladene und bearbeitete Presets. Der Host-Zugriff ist lesend; die dokumentierte Ausnahme lädt lokale Preset-Bundles erneut. Das ist keine allgemeine Funktion zum Schreiben aktiver Einstellungen. Für Snapshots müssen Prozess, Drucker und alle verwendeten Filamente sowie Overrides unterschieden werden. Nicht erfasste Ebenen müssen in der Oberfläche erkennbar bleiben. [Host API](https://github.com/OrcaSlicer/OrcaSlicer/wiki/host)
+`orca.host.preset_bundle()` liefert eine lesende Sicht auf geladene und bearbeitete Presets. Der Quellstand v2.5.5 bindet zusätzlich Preset-Editoren unter `orca.host.preset`. Deren Einsatz und Threadvorgaben sind gesondert zu prüfen. Für den lesenden Snapshot müssen Prozess, Drucker und alle verwendeten Filamente sowie Overrides unterschieden werden. Die Oberfläche weist aus, welche Ebenen der Snapshot erfasst. [Preset-Bindungen v2.5.5](https://github.com/OrcaSlicer/OrcaSlicer/blob/v2.5.5/src/slic3r/plugin/host/PluginHostPresets.cpp) · [C01-Zielplattform](c01-target-platform.md)
 
 Netzwerk-, Datei- und Threadzugriffe können eine Benutzerfreigabe auslösen. Der Audit-Hook ist keine vollständige Sandbox. Freigabeverweigerung gehört zum normalen Fehlerpfad. [Plugin Audit Hook](https://github.com/OrcaSlicer/OrcaSlicer/wiki/plugin_audit_hook)
 
