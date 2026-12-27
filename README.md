@@ -18,4 +18,7 @@ Die gemeinsame OpenAPI-Spezifikation wird im 3DPPM-Repository gepflegt. Dieses R
 - [Implementierungsplan und Issue-Entwürfe](docs/implementation-plan.md)
 - [Arbeitsauftrag für das 3DPPM-Repository: Serviceprüfung und OpenAPI-v1-Vertrag](docs/arbeitsauftrag-3dppm-openapi-v1.md)
 
-Das GitHub-Repository enthält eine Apache-2.0-Lizenz. Diese bleibt unverändert; die in den technischen Grundlagen beschriebene Prüfung der Plugin-Verteilung steht weiterhin aus. Die lokale Arbeitskopie war zu Beginn leer. Die Repository-Sichtbarkeit wurde nicht geprüft.
+
+## Lizenz
+
+Das Connector-Repository und das daraus entwickelte OrcaSlicer-Plugin stehen unter der GNU Affero General Public License, Version 3 oder einer späteren Version (AGPL-3.0-or-later). Der vollständige Lizenztext und die Entscheidung zur Plugin-Verteilung sind hier dokumentiert. [Lizenztext](LICENSE) · [Lizenzprüfung](docs/license-review.md)

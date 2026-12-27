@@ -6,7 +6,7 @@ Bestandsaufnahme für [Issue #1](https://github.com/speedy764/3DPPM-OrcaConnecto
 
 - Öffentliches GitHub-Repository `speedy764/3DPPM-OrcaConnector`, Standardbranch `main`. Der geprüfte lokale Checkout und `origin/main` standen auf [`c8b35cf`](https://github.com/speedy764/3DPPM-OrcaConnector/commit/c8b35cff17fb993f7041bddfb0fc253024b4256a). Der Checkout war sauber und die vier Planungsdokumente stimmten mit den Kopien im Workspace überein. Die Bestandsaufnahme wurde anschließend lokal ergänzt und wartet auf Aufnahme in einen Connector-Commit.
 - Der geprüfte Stand enthält README, drei Planungsdokumente, Python-`.gitignore` und Apache-2.0-Lizenz. Plugin-Code, Paketkonfiguration, Tests, Workflows und zusätzliche versionierte Entwicklungsregeln sind noch nicht vorhanden.
-- Der [Implementierungsplan](implementation-plan.md) und die [technischen Grundlagen](technical-foundation.md) beschreiben die Projektregeln. Der Connector verwendet die gemeinsame 3DPPM-API. Geschäftslogik und Datenzugriff bleiben in 3DPPM. Die Lizenzprüfung für die Plugin-Verteilung läuft separat in [Issue #2](https://github.com/speedy764/3DPPM-OrcaConnector/issues/2).
+- Der [Implementierungsplan](implementation-plan.md) und die [technischen Grundlagen](technical-foundation.md) beschreiben die Projektregeln. Der Connector verwendet die gemeinsame 3DPPM-API. Geschäftslogik und Datenzugriff bleiben in 3DPPM. Die Lizenzprüfung für die Plugin-Verteilung ist dokumentiert in [Issue #2](https://github.com/speedy764/3DPPM-OrcaConnector/issues/2).
 
 ## Erste lokale Testkonfiguration
 

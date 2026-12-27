@@ -30,7 +30,7 @@ Abnahme: Inventar mit Versions-/Commitangaben und Quellen liegt vor; unterstütz
 
 Abhängigkeit: C01. Prüfen, ob der relevante Host-Stand eine Plugin-Ausnahme enthält; übernommene Quellen und geplante Dependencies inventarisieren. Apache-2.0-Wunsch gegenüber Host-Lizenz bewerten, Entscheidung durch Rechteinhaber festhalten.
 
-Abnahme: Begründete Lizenzentscheidung und notwendige Hinweise liegen vor. Bestehende Lizenz wird nur mit entsprechender Autorisierung geändert. Öffentliche Distribution bleibt bis zur Klärung ausstehend.
+Ergebnis: AGPL-3.0-or-later für das Connector-Repository und das Plugin ist freigegeben. Die Lizenzhinweise für spätere Plugin-Pakete sind in der [Lizenzprüfung](license-review.md) festgehalten.
 
 ### C03 – Minimalen Pages- und Snapshot-Spike erstellen
 

@@ -1,19 +1,14 @@
 # C02 – Lizenzprüfung für den OrcaSlicer-Connector
 
-Bestandsaufnahme für [Issue #2](https://github.com/speedy764/3DPPM-OrcaConnector/issues/2). Diese technische Prüfung ist keine Rechtsberatung und ersetzt keine Freigabe durch die Rechteinhaber.
+Lizenzentscheidung für [Issue #2](https://github.com/speedy764/3DPPM-OrcaConnector/issues/2).
 
-## Ergebnis in Kürze
+## Freigabe und Geltungsbereich
 
-Der Connector-Checkout enthält derzeit eine Apache-2.0-Lizenz. OrcaSlicer 2.5.5 ist unter GNU AGPL-3.0 lizenziert. Im geprüften Plugin-System und den verlinkten Entwicklungsunterlagen wurde keine allgemeine Ausnahme gefunden, die Drittanbieter-Plugins ausdrücklich von den Bedingungen der Host-Lizenz freistellt. Das Plugin wird im Prozess des Hosts in eingebettetem Python geladen und nutzt dessen registrierte `orca`-Bindings. Dadurch besteht ein relevanter Lizenz-Kompatibilitäts- und Verteilungsprüfbedarf.
-
-Für die Plugin-Verteilung ist Apache-2.0 derzeit nicht als freigegebene Entscheidung bestätigt. Die risikoärmere Projektoption wäre, den eigenständigen Plugin-Code unter AGPL-3.0-or-later anzubieten, vorbehaltlich der Prüfung durch die Rechteinhaber und einer vollständigen Lizenzprüfung aller Beiträge und Abhängigkeiten. Die bestehende Apache-2.0-Datei wird durch diese Empfehlung nicht geändert. Eine Änderung oder zusätzliche Lizenzfreigabe erfordert eine ausdrückliche Rechteinhaberentscheidung.
-
-Bis diese Entscheidung vorliegt, bleiben öffentliche Plugin-Pakete und Veröffentlichungen ausgesetzt. Interne Entwicklung und lokale Tests können fortgesetzt werden.
+Der Auftraggeber hat AGPL-3.0-or-later ausdrücklich für das Connector-Repository und das OrcaSlicer-Plugin freigegeben. Der Lizenztext steht in [LICENSE](../LICENSE). Die [README](../README.md#lizenz) nennt ausdrücklich Version 3 oder eine spätere Version. Vor der Umstellung enthielt das Repository eine Apache-2.0-Lizenz. Die Freigabe betrifft das Connector-Projekt. Das separate 3DPPM-Repository hat seine eigene Lizenzierung.
 
 ## Geprüfte Fakten
 
-- Das Repository führt derzeit eine Apache-2.0-Lizenzdatei im Projektstamm.
-- OrcaSlicer weist sein Projekt als AGPL-3.0-lizenziert aus. Für den geprüften Zielstand ist die Lizenzdatei des Releases 2.5.5 maßgeblich zu prüfen.
+- Der geprüfte OrcaSlicer-Zielstand 2.5.5 verwendet die GNU AGPL Version 3.
 - Die OrcaSlicer-Plugin-Bridge registriert Capabilities im Host. Die Pages-Capability kommuniziert über Host-Bindings wie `on_message` und `post_message`. Die Preset-Funktionen werden ebenfalls über `orca`-Bindings bereitgestellt.
 - Die Testinstallation nutzt eingebettetes CPython 3.12.13 x64. Der vorgesehene Connector läuft als Plugin innerhalb dieses Hosts und verwendet dessen API.
 - Für den aktuellen Prototypstand sind keine kopierten OrcaSlicer-Quelltexte, übernommenen Plugin-Beispiele oder Python-Laufzeitpakete als Projektabhängigkeiten festgestellt. Die Host-API wird aufgerufen, ihr Quellcode wird nicht übernommen.
@@ -25,27 +20,23 @@ Die Apache Software Foundation beschreibt die Kompatibilität in einer Richtung.
 
 Ob ein bestimmtes Plugin rechtlich ein abgeleitetes oder kombiniertes Werk des Hosts ist, hängt von den konkreten technischen und rechtlichen Umständen ab. Hier sind die In-Process-Ausführung, die Host-registrierten Python-Bindings und die direkte Einbindung in OrcaSlicers Plugin-Lebenszyklus relevante Faktoren. Die getrennte HTTP-Kommunikation des Connectors mit der 3DPPM-API beantwortet diese Host-Frage nicht.
 
-Damit ist der aktuelle Apache-2.0-Status für eine öffentliche Verteilung des integrierten Plugins ungeklärt. Eine Lizenzkompatibilität darf nicht allein aus der Plugin-Bezeichnung oder aus der separaten Backend-API abgeleitet werden.
+Die Projektentscheidung für AGPL-3.0-or-later berücksichtigt diese enge Einbindung und orientiert sich an der Lizenz des Hosts.
 
 ## Lizenz- und Abhängigkeitsinventar
 
 | Bestandteil | Stand | Lizenz-/Herkunftsbehandlung |
 | --- | --- | --- |
-| Projektdateien | README und Planungsdokumente, noch kein ausführbarer Connector-Code | Root-Lizenzdatei Apache-2.0. Rechteinhaberentscheidung für eine etwaige Neulizenzierung ausstehend. |
+| Projektdateien | README und Planungsdokumente, noch kein ausführbarer Connector-Code | AGPL-3.0-or-later gemäß Freigabe. |
 | OrcaSlicer-Host | OrcaSlicer 2.5.5, AGPL-3.0 | Laufzeit und API-Nutzung. Keine Host-Quelldateien in das Projekt kopiert. |
 | Plugin-Beispiele | Keine übernommenen Beispiele festgestellt | Bei späterer Übernahme Herkunft, konkrete Datei und Lizenz in diesem Inventar ergänzen und vor Verwendung prüfen. |
 | Python-Abhängigkeiten | Noch keine deklariert | Prototyp soll zunächst nur Standardbibliothek und bereitgestellte Host-Bindings verwenden. Spätere Pakete benötigen Lizenzinventar und Notice-Prüfung. |
 | 3DPPM-API | Separater HTTP-Vertrag und Backend | Die API-Integration begründet für sich keine Übernahme von Backend-Code in das Plugin. Host-/Plugin-Kompatibilität bleibt separat zu bewerten. |
 
-## Erforderliche Rechteinhaberentscheidung
+## Hinweise für spätere Plugin-Pakete
 
-Vor einer öffentlichen Plugin-Veröffentlichung muss der zuständige Rechteinhaber schriftlich festlegen, ob
-
-1. das Connector-Repository und Plugin unter AGPL-3.0-or-later neu lizenziert werden dürfen,
-2. eine ausdrückliche Lizenz-/Plugin-Ausnahme von den relevanten OrcaSlicer-Rechteinhabern für Apache-2.0-Verteilung vorliegt, oder
-3. vor einer Entscheidung eine spezialisierte Rechtsprüfung beauftragt wird.
-
-Die Rechteinhaber müssen dabei auch bestätigen, dass alle bisherigen Beiträge unter die ausgewählte Lizenz gestellt werden dürfen. Eine bloße Änderung der LICENSE-Datei ersetzt diese Bestätigung nicht. Bis dahin bleibt die Apache-2.0-Datei unverändert und die öffentliche Verteilung blockiert.
+- Plugin-Quellcode mit dem SPDX-Kennzeichen `AGPL-3.0-or-later` versehen und den vollständigen Lizenztext mitliefern.
+- Lizenz- und Urheberrechtshinweise für übernommene Bestandteile beibehalten und das Inventar ergänzen.
+- Bei Verteilung in Nicht-Quellform den zum Paket gehörenden vollständigen Quellcode gemäß Abschnitt 6 der AGPL bereitstellen.
 
 ## Quellen
 
@@ -62,8 +53,6 @@ Die Rechteinhaber müssen dabei auch bestätigen, dass alle bisherigen Beiträge
 
 ## Abnahmestatus
 
-- Technische Bestandsaufnahme und vorläufige Risikobewertung dokumentiert.
-- Inventar für aktuell vorhandene Quellen und Abhängigkeiten dokumentiert.
-- Root-Lizenz unverändert.
-- Rechteinhaberentscheidung und endgültige Lizenzfreigabe offen.
-- Öffentliche Verteilung bleibt bis zur Klärung ausgesetzt.
+- Technische Bestandsaufnahme und Inventar dokumentiert.
+- Freigabe für AGPL-3.0-or-later dokumentiert und im Repository umgesetzt.
+- Hinweise für spätere Plugin-Pakete festgehalten.

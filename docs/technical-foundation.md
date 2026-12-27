@@ -72,23 +72,18 @@ Vorab festzulegen: stabile IDs mit dokumentiertem Datentyp, die Clients als opak
 
 Schreibende Versuchs- und 3MF-Endpunkte folgen später. Dafür zusätzlich Wiederholschutz, Dateigrenzen, Validierung und Konfliktverhalten vereinbaren. Ein Snapshot ist zunächst nur ein lokaler Vergleichsgegenstand.
 
-## Lizenzprüfung
+## Lizenz
 
-OrcaSlicer enthält die AGPL-3.0-Lizenz. Für die Verteilung eines im Host geladenen Connectors muss die konkrete Einbindung bewertet werden. Eine HTTP-Grenze zum 3DPPM-Server beantwortet nicht automatisch die Lizenzfrage zwischen Plugin und Slicer. [OrcaSlicer LICENSE.txt](https://github.com/OrcaSlicer/OrcaSlicer/blob/main/LICENSE.txt)
-
-Apache 2.0 ist laut Apache Software Foundation in Richtung GPLv3 kompatibel; daraus folgt keine pauschale Erlaubnis, ein abgeleitetes Gesamtwerk ausschließlich unter Apache zu vertreiben. Die Quelle behandelt GPLv3-Kompatibilität und ersetzt keine konkrete AGPL-Plugin-Prüfung. [Apache-Kompatibilität](https://www.apache.org/licenses/GPL-compatibility.html)
-
-Empfehlung: Vorhandene Repository-Lizenz zuerst feststellen; keine automatische Umlizenzierung. Für Host-Adapter, übernommene Beispiele und Abhängigkeiten Herkunft und Lizenz dokumentieren; etwaige Plugin-Ausnahme gezielt suchen. AGPL-3.0 ist eine zu prüfende Alternative für den Connector. Die proprietäre Lizenz des separaten Backends wird dadurch nicht automatisch geändert. Eine abschließende rechtliche Freigabe liegt nicht vor.
+Für das Connector-Repository und das OrcaSlicer-Plugin gilt AGPL-3.0-or-later. Die Lizenzentscheidung berücksichtigt die Ausführung des Plugins im OrcaSlicer-Prozess und die direkte Nutzung der Host-Bindings. Die 3DPPM-API wird weiterhin über HTTP angesprochen und das separate 3DPPM-Repository fällt außerhalb des Geltungsbereichs dieser Projektentscheidung. [Lizenzprüfung](license-review.md)
 
 ## Veröffentlichung
 
 Orca Cloud dokumentiert manuelle Uploads von `.py`/`.whl` sowie GitHub-Publishing. Dafür wird der Plugin-Eintrag mit `owner/repository` verbunden. Die dokumentierte Action nutzt OIDC mit Audience `orcacloud`, `id-token: write`, `contents: read` und einer pluginspezifischen Veröffentlichungs-URL. Auch private Repositories werden unterstützt. Sichtbare Plugin-Dateien und Release Notes richten sich nach der Cloud-Sichtbarkeit. [Orca Cloud – Publish from GitHub](https://cloud.orcaslicer.com/wiki/#publish-from-github)
 
-Geplant: Build und Tests im Connector-Repository, zuerst lokaler Installationstest, dann nichtöffentlicher Cloud-Test. Veröffentlichung erst nach Lizenz- und Kompatibilitätsprüfung. Releaseversion, Paketmetadaten und Tag müssen übereinstimmen; `v0.1.0` ist für dieses eigenständige Repository ein geeigneter Vorschlag. Die konkrete Cloud-URL wird aus dem Konto übernommen. Noch keinen produktiven Workflow mit Platzhaltern aktivieren.
+Geplant: Build und Tests im Connector-Repository, zuerst lokaler Installationstest, dann nichtöffentlicher Cloud-Test. Für die Veröffentlichung die Lizenzhinweise und den passenden Quellcode für das konkrete Paket prüfen und die Kompatibilität nachweisen. Releaseversion, Paketmetadaten und Tag müssen übereinstimmen; `v0.1.0` ist für dieses eigenständige Repository ein geeigneter Vorschlag. Die konkrete Cloud-URL wird aus dem Konto übernommen. Noch keinen produktiven Workflow mit Platzhaltern aktivieren.
 
 ## Noch fehlende Nachweise
 
-- Lizenzrechtliche Prüfung der Plugin-Verteilung; das GitHub-Repository enthält bereits Apache 2.0, die unverändert bleibt.
 - Vorhandene API und wiederverwendbare Services im privaten 3DPPM-Repository.
 - Gemeinsames Zielbild für lokalen API- und eigenständigen Serverbetrieb, einschließlich Desktop-Entkopplung, Berechtigungen und Grenzen bei parallelen Zugriffen.
 - Erfolgreicher Plugin-Ladevorgang, Parameterzugriff und UI-Lebenszyklus im festgehaltenen Orca-Build.
