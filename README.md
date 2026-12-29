@@ -10,7 +10,7 @@ FastAPI soll HTTP und Validierung übernehmen und vorhandene Anwendungsservices 
 
 Die Planung berücksichtigt Konfiguration, Authentifizierung, Berechtigungen und parallele Zugriffe. Eigenständiger Serverbetrieb und Mehrbenutzerfähigkeit müssen vor einer entsprechenden Freigabe gesondert nachgewiesen werden.
 
-**Status:** Ein lokaler Plugin-Prototyp liest Einstellungen in OrcaSlicer 2.5.5. Die Backend-Anbindung und das Deployment folgen separat. [Installation und Testprotokoll](docs/c03-snapshot-prototype.md)
+**Status:** Der Connector-Prototyp liest Einstellungen in OrcaSlicer 2.5.5 und zeigt Profile, Versuche und gespeicherte Parameter über die lesende 3DPPM API v1 an. [API-Verbindung und Tests](docs/c04-read-api.md) · [Lokaler Snapshot](docs/c03-snapshot-prototype.md)
 
 Die gemeinsame OpenAPI-Spezifikation wird im 3DPPM-Repository gepflegt. Dieses Repository enthält die Connector-Planung und referenziert später einen festgelegten Vertragsstand. Der aktuelle Arbeitsauftrag umfasst die Bestandsprüfung und Vertragserstellung (B01/B02); Implementierung und Serverausbau folgen in B03/B04.
 
